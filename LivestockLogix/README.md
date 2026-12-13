@@ -70,4 +70,3 @@ This is a demo/portfolio foundation, not a production-certified monitoring platf
 - `simulator/` synthetic telemetry generator.
 - `dashboard/` Streamlit dashboard.
 - `tests/` API tests.
-- `original_project/` original uploaded repository retained for comparison.
