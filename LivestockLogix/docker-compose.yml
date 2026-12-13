@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: livestocklogix
+      POSTGRES_USER: livestocklogix
+      POSTGRES_PASSWORD: change_me
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U livestocklogix -d livestocklogix"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://livestocklogix:change_me@db:5432/livestocklogix
+      TELEMETRY_TEMPERATURE_MIN_C: "-5"
+      TELEMETRY_TEMPERATURE_MAX_C: "10"
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+  dashboard:
+    build: .
+    command: ["streamlit","run","dashboard/streamlit_app.py","--server.address=0.0.0.0"]
+    environment: {LIVESTOCKLOGIX_API_URL: "http://api:8000"}
+    ports: ["8501:8501"]
+    depends_on: [api]
+volumes:
+  postgres_data:
