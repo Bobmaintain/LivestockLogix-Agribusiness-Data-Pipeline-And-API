@@ -1,4 +1,4 @@
-# LivestockLogix 2.0 — Agribusiness Data Pipeline & API
+# LivestockLogix — Agribusiness Data Pipeline & API
 
 A modular portfolio demonstration of agribusiness telemetry ingestion, validation, anomaly classification, persistence and analytics.
 
