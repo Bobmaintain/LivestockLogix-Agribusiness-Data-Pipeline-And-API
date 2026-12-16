@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from sqlalchemy import DateTime, Float, Integer, String, Boolean
 from sqlalchemy.orm import Mapped, mapped_column
 from app.db.database import Base
+
 class TelemetryRecord(Base):
     __tablename__ = "telemetry_records"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
