@@ -20,3 +20,4 @@ def to_model(payload):
                            recorded_at=payload.recorded_at, 
                            is_anomaly=anomaly,
                            anomaly_reason=reason)
+
